@@ -11,3 +11,7 @@ From the repository folder, run `python -m http.server 8000 --bind 127.0.0.1` an
 ## Test
 
 Run `node --test` with Node 22 or later and Python 3 available as `python`. The four tests cover SQL generation, missing matches, unsupported input, and parity with SQLite.
+
+## Design reference
+
+[Datasette's SQL query workflow](https://docs.datasette.io/en/stable/sql_queries.html) informed the separation of SQL, parameters and results. The workbench adds the small sales schema and example questions.

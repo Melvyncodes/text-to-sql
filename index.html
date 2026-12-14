@@ -1,3 +1,46 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Counter Query</title><link rel="stylesheet" href="./style.css"></head>
-<body><main><h1>Counter Query</h1><p>Translate a sales question into SQL and preview the result on four sample orders.</p><form><label for="question">Sales question</label><input id="question" name="question" value="total cents by product for North"><p>Start with <b>count orders</b> or <b>total cents</b>. Add “by product” or “by region” to group results, then “for North”, “for South”, “for East” or “for West” to filter.</p><button>Translate question</button></form><h2>Query and preview</h2><output aria-live="polite"></output></main><script type="module" src="./app.mjs"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter Query</title>
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Counter Query</h1><p>Translate a sales question into SQL and preview the result on four sample orders.</p></header>
+    <div class="workbench">
+      <aside aria-labelledby="schema-title">
+        <h2 id="schema-title">Sample schema</h2>
+        <h3><code>sales</code></h3>
+        <dl><div><dt>region</dt><dd>TEXT</dd></div><div><dt>product</dt><dd>TEXT</dd></div><div><dt>cents</dt><dd>INTEGER</dd></div></dl>
+        <details><summary>View sample rows</summary><table><thead><tr><th>Region</th><th>Product</th><th>Cents</th></tr></thead><tbody id="sample-rows"></tbody></table></details>
+      </aside>
+      <div class="query">
+        <form>
+          <label for="question">Sales question</label>
+          <div class="command"><input id="question" name="question" value="total cents by product for North" required><button>Translate</button></div>
+          <div class="prompts" aria-label="Example queries">
+            <button type="button" data-question="count orders by region">Count by region</button>
+            <button type="button" data-question="total cents by product for North">North sales by product</button>
+            <button type="button" data-question="total cents for West">West total</button>
+          </div>
+          <p>Start with <code>count orders</code> or <code>total cents</code>. Optionally add a grouping by product or region and a region filter.</p>
+        </form>
+        <p id="status" role="status"></p>
+        <div id="response" hidden>
+          <section aria-labelledby="sql-title">
+            <div class="heading"><h2 id="sql-title">Generated SQL</h2><button id="copy" type="button">Copy SQL</button></div>
+            <pre><code id="sql"></code></pre>
+            <p id="parameters" class="parameters"></p>
+          </section>
+          <section aria-labelledby="preview-title">
+            <h2 id="preview-title">Result preview</h2>
+            <p id="no-rows" hidden>No matching groups.</p>
+            <table id="preview"><thead></thead><tbody></tbody></table>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
