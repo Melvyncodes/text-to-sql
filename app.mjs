@@ -58,3 +58,8 @@ document.querySelector('#copy').addEventListener('click', async () => {
 form.addEventListener('submit', show);
 fillRows(document.querySelector('#sample-rows'), sales, ['region', 'product', 'cents']);
 show();
+
+form.elements.question.addEventListener('input',()=>{
+ output.hidden=true;
+ status.textContent='Question changed. Translate to refresh the query and preview.';
+});
